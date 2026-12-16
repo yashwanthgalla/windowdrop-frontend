@@ -30,23 +30,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-medium rounded-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] dark:focus-visible:ring-[#0A84FF] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black disabled:opacity-45 disabled:pointer-events-none select-none';
+      'inline-flex items-center justify-center font-medium rounded-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4858C9] dark:focus-visible:ring-[#6375E8] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-black disabled:opacity-45 disabled:pointer-events-none select-none';
 
     const sizeStyles = {
       sm: 'h-9 px-3.5 text-xs tracking-tight gap-1.5',
       md: 'h-11 px-5 text-sm tracking-tight gap-2',
-      lg: 'h-13 px-6 text-base tracking-tight gap-2.5',
+      lg: 'min-h-[52px] px-6 text-base tracking-tight gap-2.5',
     }[size];
 
     const variantStyles = {
       primary:
-        'bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm shadow-[#0071E3]/20 dark:bg-[#0A84FF] dark:hover:bg-[#0071E3]',
+        'bg-[#4858C9] hover:bg-[#3D4CB5] text-white shadow-sm shadow-[#4858C9]/20 dark:bg-[#4858C9] dark:hover:bg-[#3D4CB5]',
       secondary:
-        'bg-[#E5E5EA]/70 hover:bg-[#E5E5EA] text-[#1D1D1F] dark:bg-[#2C2C2E] dark:hover:bg-[#3A3A3C] dark:text-[#F5F5F7] border border-black/[0.06] dark:border-white/[0.08]',
+        'bg-[#E4E9F3]/70 hover:bg-[#E4E9F3] text-[#182238] dark:bg-[#202A40] dark:hover:bg-[#29354D] dark:text-[#F1F4FA] border border-black/[0.06] dark:border-white/[0.08]',
       ghost:
-        'bg-transparent hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-[#1D1D1F] dark:text-[#F5F5F7]',
+        'bg-transparent hover:bg-black/[0.05] dark:hover:bg-white/[0.08] text-[#182238] dark:text-[#F1F4FA]',
       danger:
-        'bg-[#FF3B30] hover:bg-[#E0352B] text-white shadow-sm shadow-[#FF3B30]/20',
+        'bg-[#C83939] hover:bg-[#E0352B] text-white shadow-sm shadow-[#C83939]/20',
     }[variant];
 
     return (
@@ -61,7 +61,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {isLoading ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-            <span>Loading...</span>
+            <span>Please wait...</span>
           </>
         ) : (
           <>

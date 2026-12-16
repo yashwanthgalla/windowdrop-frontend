@@ -53,15 +53,10 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-[#F5F5F7] dark:bg-[#000000] text-[#1D1D1F] dark:text-[#F5F5F7] transition-colors duration-200 flex flex-col font-sans">
-        {/* Apple glass navbar */}
+      <div className="app-shell min-h-screen flex flex-col font-sans">
         <Navbar />
-
-        {/* Global Toast System */}
         <ToastContainer />
-
-        {/* Main Content Area - Full Page Width */}
-        <main className="flex-1 w-full px-4 sm:px-8 lg:px-12 py-4">
+        <main id="main-content" className="app-main flex-1 w-full">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
@@ -78,8 +73,6 @@ export const App: React.FC = () => {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
-
-        {/* Universal Footer */}
         <Footer />
       </div>
     </BrowserRouter>

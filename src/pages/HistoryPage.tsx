@@ -100,14 +100,14 @@ export const HistoryPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[10px] bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[10px] bg-[#4858C9]/10 dark:bg-[#6375E8]/15 text-[#4858C9] dark:text-[#6375E8] flex items-center justify-center">
               <History className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
               Transfer History
             </h1>
           </div>
-          <p className="text-sm text-[#6E6E73] dark:text-[#98989D]">
+          <p className="text-sm text-[#526079] dark:text-[#A4B0C8]">
             File contents are never stored, only this log.
           </p>
         </div>
@@ -153,7 +153,7 @@ export const HistoryPage: React.FC = () => {
           value={role}
           onChange={(val) => setRole(val as 'sent' | 'received')}
         />
-        <span className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <span className="text-xs text-[#526079] dark:text-[#A4B0C8]">
           {entries.length} {entries.length === 1 ? 'record' : 'records'}
         </span>
       </div>
@@ -167,11 +167,11 @@ export const HistoryPage: React.FC = () => {
         </div>
       ) : entries.length === 0 ? (
         <Card variant="glass" className="text-center py-16 space-y-4">
-          <Shield className="w-12 h-12 text-[#6E6E73] dark:text-[#98989D] mx-auto stroke-[1.5]" />
-          <h3 className="text-lg font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <Shield className="w-12 h-12 text-[#526079] dark:text-[#A4B0C8] mx-auto stroke-[1.5]" />
+          <h3 className="text-lg font-semibold text-[#182238] dark:text-[#F1F4FA]">
             No {role === 'sent' ? 'Sent' : 'Received'} Transfers Found
           </h3>
-          <p className="text-sm text-[#6E6E73] dark:text-[#98989D] max-w-sm mx-auto">
+          <p className="text-sm text-[#526079] dark:text-[#A4B0C8] max-w-sm mx-auto">
             Once you complete a file or folder transfer, metadata and verification records will appear here.
           </p>
           <Button variant="primary" size="md" onClick={() => navigate('/')}>
@@ -194,13 +194,13 @@ export const HistoryPage: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/[0.04] dark:border-white/[0.06] pb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 flex items-center justify-center text-xs font-semibold">
-                      <User className="w-4 h-4 text-[#0071E3] dark:text-[#0A84FF]" />
+                      <User className="w-4 h-4 text-[#4858C9] dark:text-[#6375E8]" />
                     </div>
                     <div>
-                      <span className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+                      <span className="text-xs text-[#526079] dark:text-[#A4B0C8]">
                         {role === 'sent' ? 'Sent to' : 'Received from'}
                       </span>
-                      <h4 className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <h4 className="text-sm font-semibold text-[#182238] dark:text-[#F1F4FA]">
                         {entry.counterpartName || 'Anonymous Guest'}
                       </h4>
                     </div>
@@ -210,12 +210,12 @@ export const HistoryPage: React.FC = () => {
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-medium ${
                         isDelivered
-                          ? 'bg-[#34C759]/10 text-[#34C759]'
+                          ? 'bg-[#16845C]/10 text-[#16845C]'
                           : isExpired
-                          ? 'bg-[#FF3B30]/10 text-[#FF3B30]'
+                          ? 'bg-[#C83939]/10 text-[#C83939]'
                           : isCancelled
                           ? 'bg-amber-500/10 text-amber-500'
-                          : 'bg-[#0071E3]/10 text-[#0071E3]'
+                          : 'bg-[#4858C9]/10 text-[#4858C9]'
                       }`}
                     >
                       {isDelivered && <CheckCircle2 className="w-3.5 h-3.5" />}
@@ -224,14 +224,14 @@ export const HistoryPage: React.FC = () => {
                       <span className="capitalize">{entry.state}</span>
                     </span>
 
-                    <span className="text-[#6E6E73] dark:text-[#98989D]">
+                    <span className="text-[#526079] dark:text-[#A4B0C8]">
                       {new Date(entry.createdAt).toLocaleString()}
                     </span>
                   </div>
                 </div>
 
                 {/* Items Summary */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6E6E73] dark:text-[#98989D]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#526079] dark:text-[#A4B0C8]">
                   <div className="flex items-center gap-2 flex-wrap">
                     {entry.items && entry.items.length > 0 ? (
                       entry.items.slice(0, 3).map((item, idx) => (
@@ -240,9 +240,9 @@ export const HistoryPage: React.FC = () => {
                           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 font-mono text-[11px]"
                         >
                           {item.path.includes('/') ? (
-                            <Folder className="w-3 h-3 text-[#0071E3]" />
+                            <Folder className="w-3 h-3 text-[#4858C9]" />
                           ) : (
-                            <File className="w-3 h-3 text-[#6E6E73]" />
+                            <File className="w-3 h-3 text-[#526079]" />
                           )}
                           {item.name}
                         </span>
@@ -251,13 +251,13 @@ export const HistoryPage: React.FC = () => {
                       <span>Transfer package</span>
                     )}
                     {entry.items && entry.items.length > 3 && (
-                      <span className="text-[11px] font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                      <span className="text-[11px] font-semibold text-[#182238] dark:text-[#F1F4FA]">
                         +{entry.items.length - 3} more
                       </span>
                     )}
                   </div>
 
-                  <span className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <span className="font-semibold text-[#182238] dark:text-[#F1F4FA]">
                     Total: {formatBytes(entry.totalBytes)}
                   </span>
                 </div>
@@ -283,7 +283,7 @@ export const HistoryPage: React.FC = () => {
 
       {/* DPDP Compliance Notice */}
       <div className="pt-8 text-center border-t border-black/[0.04] dark:border-white/[0.06]">
-        <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <p className="text-xs text-[#526079] dark:text-[#A4B0C8]">
           For security and compliance with the Digital Personal Data Protection (DPDP) Act, IP address and approximate location metadata are retained for audit and fraud prevention. File payloads are destroyed immediately following delivery or expiration.
         </p>
       </div>

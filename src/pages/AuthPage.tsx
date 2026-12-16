@@ -21,7 +21,7 @@ export const AuthPage: React.FC = () => {
   const { signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword } = useAuthStore();
   const { addToast } = useToastStore();
 
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const [mode, setMode] = useState<'signin' | 'signup'>(searchParams.get('mode') === 'signup' ? 'signup' : 'signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -67,7 +67,7 @@ export const AuthPage: React.FC = () => {
         addToast({
           type: 'success',
           title: 'Account Created',
-          message: 'Your DropCode account is ready (30-minute session)',
+          message: 'Your WindowsDrop account is ready (30-minute session)',
         });
       }
       navigate(nextUrl);
@@ -110,13 +110,13 @@ export const AuthPage: React.FC = () => {
     <div className="flex flex-col items-center justify-center min-h-[75vh] py-12 px-4">
       {/* Brand Header */}
       <div className="text-center mb-8 space-y-2">
-        <div className="w-12 h-12 rounded-[14px] bg-[#0071E3] dark:bg-[#0A84FF] text-white flex items-center justify-center mx-auto shadow-md shadow-[#0071E3]/25 mb-4">
+        <div className="w-12 h-12 rounded-[14px] bg-[#4858C9] dark:bg-[#6375E8] text-white flex items-center justify-center mx-auto shadow-md shadow-[#4858C9]/25 mb-4">
           <Share2 className="w-6 h-6 stroke-[2.2]" />
         </div>
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-          {mode === 'signin' ? 'Sign in to DropCode' : 'Create your Account'}
+        <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#182238] dark:text-[#F1F4FA]">
+          {mode === 'signin' ? 'Sign in to WindowsDrop' : 'Create your Account'}
         </h1>
-        <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#98989D] max-w-sm mx-auto">
+        <p className="text-sm sm:text-base text-[#526079] dark:text-[#A4B0C8] max-w-sm mx-auto">
           Unlock folder directory sharing, 1-Year transfer history, and priority P2P links.
         </p>
       </div>
@@ -130,8 +130,8 @@ export const AuthPage: React.FC = () => {
             onClick={() => setMode('signin')}
             className={`py-2 text-xs sm:text-sm font-medium rounded-full transition-all ${
               mode === 'signin'
-                ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                : 'text-[#6E6E73] dark:text-[#98989D]'
+                ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                : 'text-[#526079] dark:text-[#A4B0C8]'
             }`}
           >
             Sign In
@@ -141,8 +141,8 @@ export const AuthPage: React.FC = () => {
             onClick={() => setMode('signup')}
             className={`py-2 text-xs sm:text-sm font-medium rounded-full transition-all ${
               mode === 'signup'
-                ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                : 'text-[#6E6E73] dark:text-[#98989D]'
+                ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                : 'text-[#526079] dark:text-[#A4B0C8]'
             }`}
           >
             New Account
@@ -154,7 +154,7 @@ export const AuthPage: React.FC = () => {
           type="button"
           onClick={handleGoogleSignIn}
           disabled={isSubmitting}
-          className="w-full h-12 flex items-center justify-center gap-3 rounded-[14px] border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#2C2C2E] hover:bg-black/[0.02] dark:hover:bg-[#3A3A3C] transition-all text-sm font-medium shadow-sm"
+          className="w-full h-12 flex items-center justify-center gap-3 rounded-[14px] border border-black/[0.1] dark:border-white/[0.12] bg-white dark:bg-[#202A40] hover:bg-black/[0.02] dark:hover:bg-[#29354D] transition-all text-sm font-medium shadow-sm"
         >
           {/* Vector Google Logo */}
           <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -183,7 +183,7 @@ export const AuthPage: React.FC = () => {
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-black/[0.08] dark:border-white/[0.1]" />
           </div>
-          <span className="relative px-3 bg-white dark:bg-[#1C1C1E] text-xs uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
+          <span className="relative px-3 bg-white dark:bg-[#151C2D] text-xs uppercase tracking-wider text-[#526079] dark:text-[#A4B0C8]">
             or with email
           </span>
         </div>
@@ -194,7 +194,7 @@ export const AuthPage: React.FC = () => {
             <div>
               <label
                 htmlFor="auth-fullname"
-                className="block text-xs font-semibold text-[#6E6E73] dark:text-[#98989D] uppercase tracking-wider mb-1.5"
+                className="block text-xs font-semibold text-[#526079] dark:text-[#A4B0C8] uppercase tracking-wider mb-1.5"
               >
                 Full Name
               </label>
@@ -206,9 +206,9 @@ export const AuthPage: React.FC = () => {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Alex Rivers"
-                  className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#0071E3] dark:focus:border-[#0A84FF] outline-none"
+                  className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#4858C9] dark:focus:border-[#6375E8] outline-none"
                 />
-                <UserIcon className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-3.5 pointer-events-none" />
+                <UserIcon className="w-4 h-4 text-[#526079] absolute left-3.5 top-3.5 pointer-events-none" />
               </div>
             </div>
           )}
@@ -216,7 +216,7 @@ export const AuthPage: React.FC = () => {
           <div>
             <label
               htmlFor="auth-email"
-              className="block text-xs font-semibold text-[#6E6E73] dark:text-[#98989D] uppercase tracking-wider mb-1.5"
+              className="block text-xs font-semibold text-[#526079] dark:text-[#A4B0C8] uppercase tracking-wider mb-1.5"
             >
               Email Address
             </label>
@@ -228,9 +228,9 @@ export const AuthPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#0071E3] dark:focus:border-[#0A84FF] outline-none"
+                className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#4858C9] dark:focus:border-[#6375E8] outline-none"
               />
-              <Mail className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-3.5 pointer-events-none" />
+              <Mail className="w-4 h-4 text-[#526079] absolute left-3.5 top-3.5 pointer-events-none" />
             </div>
           </div>
 
@@ -238,7 +238,7 @@ export const AuthPage: React.FC = () => {
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="auth-password"
-                className="text-xs font-semibold text-[#6E6E73] dark:text-[#98989D] uppercase tracking-wider"
+                className="text-xs font-semibold text-[#526079] dark:text-[#A4B0C8] uppercase tracking-wider"
               >
                 Password
               </label>
@@ -246,7 +246,7 @@ export const AuthPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setForgotPasswordOpen(true)}
-                  className="text-xs text-[#0071E3] dark:text-[#0A84FF] hover:underline"
+                  className="text-xs text-[#4858C9] dark:text-[#6375E8] hover:underline"
                 >
                   Forgot?
                 </button>
@@ -260,9 +260,9 @@ export const AuthPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#0071E3] dark:focus:border-[#0A84FF] outline-none"
+                className="w-full h-11 pl-10 pr-3 rounded-[14px] bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.12] text-sm focus:border-[#4858C9] dark:focus:border-[#6375E8] outline-none"
               />
-              <Lock className="w-4 h-4 text-[#6E6E73] absolute left-3.5 top-3.5 pointer-events-none" />
+              <Lock className="w-4 h-4 text-[#526079] absolute left-3.5 top-3.5 pointer-events-none" />
             </div>
           </div>
 
@@ -279,12 +279,12 @@ export const AuthPage: React.FC = () => {
         </form>
 
         {/* Security badge */}
-        <div className="mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <div className="mt-6 pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-xs text-[#526079] dark:text-[#A4B0C8]">
           <span className="flex items-center gap-1.5">
-            <ShieldCheck className="w-4 h-4 text-[#34C759]" />
+            <ShieldCheck className="w-4 h-4 text-[#16845C]" />
             Firebase Protected
           </span>
-          <Link to="/" className="text-[#0071E3] dark:text-[#0A84FF] hover:underline">
+          <Link to="/" className="text-[#4858C9] dark:text-[#6375E8] hover:underline">
             Back to Transfer
           </Link>
         </div>
@@ -296,10 +296,10 @@ export const AuthPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-sm rounded-[24px] bg-white dark:bg-[#1C1C1E] p-6 shadow-apple-card border border-black/[0.08] dark:border-white/[0.12]"
+            className="w-full max-w-sm rounded-[24px] bg-white dark:bg-[#151C2D] p-6 shadow-apple-card border border-black/[0.08] dark:border-white/[0.12]"
           >
             <h3 className="text-lg font-semibold mb-2">Reset Password</h3>
-            <p className="text-xs text-[#6E6E73] dark:text-[#98989D] mb-4">
+            <p className="text-xs text-[#526079] dark:text-[#A4B0C8] mb-4">
               Enter your email and we'll send you a password recovery link.
             </p>
             <form onSubmit={handleForgotPassword} className="space-y-4">

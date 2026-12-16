@@ -10,38 +10,38 @@ export default {
       colors: {
         apple: {
           bg: {
-            DEFAULT: "#F5F5F7",
-            dark: "#000000",
+            DEFAULT: "#F1F4FA",
+            dark: "#0B1020",
           },
           surface: {
             DEFAULT: "#FFFFFF",
-            dark: "#1C1C1E",
+            dark: "#151C2D",
           },
           elevated: {
             DEFAULT: "#F0F0F2",
-            dark: "#2C2C2E",
+            dark: "#202A40",
           },
           text: {
-            DEFAULT: "#1D1D1F",
-            dark: "#F5F5F7",
+            DEFAULT: "#182238",
+            dark: "#F1F4FA",
           },
           secondary: {
-            DEFAULT: "#6E6E73",
-            dark: "#98989D",
+            DEFAULT: "#526079",
+            dark: "#A4B0C8",
           },
           border: {
             DEFAULT: "rgba(0, 0, 0, 0.08)",
             dark: "rgba(255, 255, 255, 0.12)",
           },
           accent: {
-            DEFAULT: "#0071E3",
-            hover: "#0077ED",
-            dark: "#0A84FF",
-            darkHover: "#0071E3",
+            DEFAULT: "#4858C9",
+            hover: "#3D4CB5",
+            dark: "#6375E8",
+            darkHover: "#4858C9",
           },
-          success: "#34C759",
-          error: "#FF3B30",
-          warning: "#FF9F0A",
+          success: "#16845C",
+          error: "#C83939",
+          warning: "#A65B08",
         },
       },
       fontFamily: {

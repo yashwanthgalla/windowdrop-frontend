@@ -14,10 +14,10 @@ export const UploadingStep: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center py-8 text-center space-y-7">
       <div className="space-y-2">
-        <h3 className="text-2xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <h3 className="text-2xl font-semibold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
           Encrypting & Uploading
         </h3>
-        <p className="text-sm text-[#6E6E73] dark:text-[#98989D] max-w-sm">
+        <p className="text-sm text-[#526079] dark:text-[#A4B0C8] max-w-sm">
           Encrypting with AES-256-GCM in 1 MiB frames into staging storage
         </p>
       </div>
@@ -34,8 +34,8 @@ export const UploadingStep: React.FC = () => {
       </div>
 
       {/* Security pill */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.08] text-xs text-[#6E6E73] dark:text-[#98989D]">
-        <ShieldCheck className="w-3.5 h-3.5 text-[#34C759]" />
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.08] text-xs text-[#526079] dark:text-[#A4B0C8]">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#16845C]" />
         <span>AES-256-GCM encrypted • Zero plaintext at rest</span>
       </div>
 
@@ -45,7 +45,7 @@ export const UploadingStep: React.FC = () => {
           type="button"
           variant="secondary"
           size="sm"
-          leftIcon={<XCircle className="w-4 h-4 text-[#6E6E73]" />}
+          leftIcon={<XCircle className="w-4 h-4 text-[#526079]" />}
           onClick={cancelSending}
         >
           Cancel Transfer

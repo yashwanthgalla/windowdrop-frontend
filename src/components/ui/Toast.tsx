@@ -26,9 +26,9 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: () => void }> = ({
   onDismiss,
 }) => {
   const iconMap = {
-    success: <CheckCircle2 className="w-5 h-5 text-[#34C759] flex-shrink-0" />,
-    error: <AlertCircle className="w-5 h-5 text-[#FF3B30] flex-shrink-0" />,
-    info: <Info className="w-5 h-5 text-[#0071E3] dark:text-[#0A84FF] flex-shrink-0" />,
+    success: <CheckCircle2 className="w-5 h-5 text-[#16845C] flex-shrink-0" />,
+    error: <AlertCircle className="w-5 h-5 text-[#C83939] flex-shrink-0" />,
+    info: <Info className="w-5 h-5 text-[#4858C9] dark:text-[#6375E8] flex-shrink-0" />,
   };
 
   return (
@@ -39,13 +39,13 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: () => void }> = ({
       exit={{ opacity: 0, y: -16, scale: 0.95 }}
       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
       role="alert"
-      className="pointer-events-auto w-full flex items-center justify-between gap-3 px-4 py-3 rounded-[16px] glass-toast text-[#1D1D1F] dark:text-[#F5F5F7] shadow-apple-card dark:shadow-apple-dark border border-black/[0.08] dark:border-white/[0.12]"
+      className="pointer-events-auto w-full flex items-center justify-between gap-3 px-4 py-3 rounded-[16px] glass-toast text-[#182238] dark:text-[#F1F4FA] shadow-apple-card dark:shadow-apple-dark border border-black/[0.08] dark:border-white/[0.12]"
     >
       <div className="flex items-center gap-3 min-w-0">
         {iconMap[toast.type]}
         <div className="min-w-0">
           {toast.title && (
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#526079] dark:text-[#A4B0C8]">
               {toast.title}
             </p>
           )}
@@ -57,7 +57,7 @@ const ToastCard: React.FC<{ toast: ToastItem; onDismiss: () => void }> = ({
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss notification"
-        className="p-1 rounded-full text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#98989D] dark:hover:text-[#F5F5F7] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors flex-shrink-0"
+        className="p-1 rounded-full text-[#526079] hover:text-[#182238] dark:text-[#A4B0C8] dark:hover:text-[#F1F4FA] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-colors flex-shrink-0"
       >
         <X className="w-4 h-4" />
       </button>

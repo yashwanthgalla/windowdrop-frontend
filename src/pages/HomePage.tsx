@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { ArrowUpFromLine, ArrowDownToLine, Lock, AlertTriangle } from 'lucide-react';
+import { ArrowUpFromLine, ArrowDownToLine, Lock, AlertTriangle, FolderTree, KeyRound, Smartphone } from 'lucide-react';
 import { SegmentedControl, type SegmentedOption } from '../components/ui/SegmentedControl';
 import { SendFlow } from '../features/send/SendFlow';
 import { ReceiveFlow } from '../features/receive/ReceiveFlow';
@@ -11,6 +11,8 @@ export const HomePage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const {
     activeTab,
+    sendStep,
+    receiveStep,
     setActiveTab,
     session,
     activityBanner,
@@ -58,46 +60,45 @@ export const HomePage: React.FC = () => {
     },
   ];
 
+  const expanded = activeTab === 'send' ? sendStep === 'ready' : receiveStep !== 'enter-code';
+
   return (
-    <div className="w-full flex flex-col items-center">
-      {/* Activity Conflict Banner */}
+    <div className="site-width">
       {activityBanner && (
-        <div className="w-full max-w-4xl lg:max-w-5xl mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-semibold flex items-center gap-3">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>{activityBanner}</span>
+        <div aria-live="polite" className="mt-5 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-sm flex items-center gap-3">
+          <AlertTriangle size={18} className="shrink-0" /> {activityBanner}
         </div>
       )}
-
-      {/* Hero Section */}
-      <section className="w-full text-center pt-6 sm:pt-10 pb-6 sm:pb-8 max-w-3xl mx-auto space-y-6">
-        <div className="space-y-3">
-          <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] leading-tight">
-            Send anything. Securely.
-          </h1>
-          <p className="text-base sm:text-lg text-[#6E6E73] dark:text-[#98989D] max-w-xl mx-auto font-normal leading-relaxed">
-            Peer-to-peer file and folder sharing with single-use 8-digit codes. Direct streaming encryption with zero persistent content.
+      <section className={`home-workspace ${expanded ? 'is-expanded' : ''}`}>
+        <div className="home-intro">
+          <div className="eyebrow mb-5"><span className="w-2 h-2 rounded-full bg-[#6375E8]" /> File transfer workspace</div>
+          <h1>Share files.<br /><span className="text-[#4858C9] dark:text-[#8290FF]">Stay in control.</span></h1>
+          <p className="text-base sm:text-lg leading-relaxed mt-5 max-w-lg">
+            Send files and folders with a one-time code. Your recipient can open the transfer on their device.
           </p>
+          {!expanded && <div className="mt-8 space-y-4">
+            {[
+              { icon: KeyRound, title: 'One-time code', detail: 'Share a short code or QR link.' },
+              { icon: FolderTree, title: 'Folders stay organized', detail: 'Keep your directory structure intact.' },
+              { icon: Smartphone, title: 'Across devices', detail: 'Open transfers in your browser.' },
+            ].map(({ icon: Icon, title, detail }) => <div key={title} className="flex items-center gap-3.5">
+              <span className="w-11 h-11 shrink-0 rounded-[14px] border border-[#DCE3EF] dark:border-[#2A354C] bg-white/70 dark:bg-[#151C2D] text-[#4858C9] dark:text-[#8290FF] grid place-items-center"><Icon size={20} /></span>
+              <div><div className="font-semibold text-sm">{title}</div><div className="text-sm text-[#526079] dark:text-[#A4B0C8]">{detail}</div></div>
+            </div>)}
+          </div>}
         </div>
-
-        {/* Apple Segmented Control */}
-        <div className="flex justify-center pt-2">
-          <SegmentedControl
-            options={tabOptions}
-            value={activeTab}
-            onChange={setActiveTab}
-          />
+        <div className="workspace-panel">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[.13em] text-[#526079] dark:text-[#A4B0C8]">Transfer</div>
+              <h2 className="text-xl font-bold tracking-tight mt-0.5">File workspace</h2>
+            </div>
+            <SegmentedControl options={tabOptions} value={activeTab} onChange={setActiveTab} />
+          </div>
+          {activeTab === 'send' ? <SendFlow /> : <ReceiveFlow />}
         </div>
       </section>
-
-      {/* Main Flow Card */}
-      <main className="w-full max-w-4xl lg:max-w-5xl mx-auto transition-all duration-300">
-        {activeTab === 'send' ? <SendFlow /> : <ReceiveFlow />}
-      </main>
-
-      {/* How It Works Section */}
-      <div className="w-full max-w-6xl mx-auto pb-16">
-        <HowItWorks />
-      </div>
+      <HowItWorks />
     </div>
   );
 };

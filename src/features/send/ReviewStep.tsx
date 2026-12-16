@@ -19,6 +19,7 @@ export const ReviewStep: React.FC = () => {
   const { user } = useAuthStore();
   const {
     selectedFiles,
+    config,
     addSelectedFiles,
     removeSelectedFile,
     clearSelectedFiles,
@@ -92,7 +93,7 @@ export const ReviewStep: React.FC = () => {
 
   const renderStatusPill = () => {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#34C759]/15 text-[#34C759]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#16845C]/15 text-[#16845C]">
         <CheckCircle2 className="w-3.5 h-3.5" />
         Free & Direct
       </span>
@@ -118,9 +119,7 @@ export const ReviewStep: React.FC = () => {
       <input
         ref={folderInputRef}
         type="file"
-        // @ts-expect-error webkitdirectory is standard in browsers
         webkitdirectory=""
-        directory=""
         multiple
         className="hidden"
         onChange={handleFolderSelect}
@@ -131,14 +130,14 @@ export const ReviewStep: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div>
           <div className="flex items-center gap-3">
-            <h3 className="text-xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight">
+            <h3 className="text-xl font-semibold text-[#182238] dark:text-[#F1F4FA] tracking-tight">
               Review Selection
             </h3>
             {renderStatusPill()}
           </div>
-          <p className="text-sm text-[#6E6E73] dark:text-[#98989D] mt-0.5">
+          <p className="text-sm text-[#526079] dark:text-[#A4B0C8] mt-0.5">
             {selectedFiles.length} {selectedFiles.length === 1 ? 'file' : 'files'} selected (
-            {formatBytes(totalSize)})
+            {formatBytes(totalSize)}){config && <> · Limit {formatBytes(config.maxTransferBytes)}</>}
           </p>
         </div>
 
@@ -151,8 +150,8 @@ export const ReviewStep: React.FC = () => {
                 onClick={() => setViewMode('tree')}
                 className={`p-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                   viewMode === 'tree'
-                    ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                    : 'text-[#526079] dark:text-[#A4B0C8]'
                 }`}
                 aria-label="Folder tree view"
               >
@@ -163,8 +162,8 @@ export const ReviewStep: React.FC = () => {
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                   viewMode === 'list'
-                    ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                    : 'text-[#526079] dark:text-[#A4B0C8]'
                 }`}
                 aria-label="Flat list view"
               >
@@ -197,9 +196,9 @@ export const ReviewStep: React.FC = () => {
             type="button"
             variant="ghost"
             size="sm"
-            leftIcon={<Trash2 className="w-3.5 h-3.5 text-[#FF3B30]" />}
+            leftIcon={<Trash2 className="w-3.5 h-3.5 text-[#C83939]" />}
             onClick={clearSelectedFiles}
-            className="hover:text-[#FF3B30]"
+            className="hover:text-[#C83939]"
           >
             Clear
           </Button>
@@ -230,11 +229,12 @@ export const ReviewStep: React.FC = () => {
         <div className="flex items-center gap-3 pt-2">
           <input
             type="text"
+            aria-label="Sender name (optional)"
             placeholder="Your name or alias (optional, max 40 chars)"
             maxLength={40}
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
-            className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 text-[#1D1D1F] dark:text-[#F5F5F7] focus:outline-none focus:ring-2 focus:ring-[#0071E3]"
+            className="w-full text-xs px-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 text-[#182238] dark:text-[#F1F4FA] focus:outline-none focus:ring-2 focus:ring-[#4858C9]"
           />
         </div>
       )}
@@ -242,11 +242,11 @@ export const ReviewStep: React.FC = () => {
       {/* Footer bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.08]">
         <div className="text-sm">
-          <div className="flex items-center gap-2 text-[#1D1D1F] dark:text-[#F5F5F7] font-medium">
+          <div className="flex items-center gap-2 text-[#182238] dark:text-[#F1F4FA] font-medium">
             <span>Total:</span>
             <span className="font-semibold">{formatBytes(totalSize)}</span>
           </div>
-          <p className="text-xs text-[#6E6E73] dark:text-[#98989D] mt-0.5">
+          <p className="text-xs text-[#526079] dark:text-[#A4B0C8] mt-0.5">
             Single-use short-lived code • Encrypted staging storage
           </p>
         </div>
