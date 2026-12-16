@@ -41,9 +41,9 @@ export const EnterCodeStep: React.FC = () => {
   const isComplete = clean.length === 8;
   const isLocked = cooldownRemaining > 0;
 
-  const handleVerify = () => {
-    if (isComplete && !isLocked && !isVerifying) {
-      verifyCode(clean);
+  const handleVerify = (submittedCode = clean) => {
+    if (submittedCode.length === 8 && !isLocked && !isVerifying) {
+      void verifyCode(submittedCode);
     }
   };
 
@@ -51,17 +51,17 @@ export const EnterCodeStep: React.FC = () => {
     <div className="flex flex-col items-center justify-center py-6 text-center space-y-7">
       {/* Icon & Heading */}
       <div className="space-y-2">
-        <div className="w-14 h-14 rounded-2xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center mx-auto shadow-sm">
+        <div className="w-14 h-14 rounded-2xl bg-[#4858C9]/10 dark:bg-[#6375E8]/15 text-[#4858C9] dark:text-[#6375E8] flex items-center justify-center mx-auto shadow-sm">
           {isLocked ? (
-            <Lock className="w-7 h-7 text-[#FF3B30]" />
+            <Lock className="w-7 h-7 text-[#C83939]" />
           ) : (
             <ArrowDownToLine className="w-7 h-7 stroke-[2.2]" />
           )}
         </div>
-        <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
-          {isLocked ? 'Temporarily Locked' : 'Enter 8-Digit Code'}
+        <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
+          {isLocked ? 'Temporarily Locked' : 'Enter 8-Character Code'}
         </h3>
-        <p className="text-sm text-[#6E6E73] dark:text-[#98989D] max-w-sm mx-auto">
+        <p className="text-sm text-[#526079] dark:text-[#A4B0C8] max-w-sm mx-auto">
           {isLocked
             ? `Too many failed attempts. Try again in ${cooldownRemaining}s.`
             : 'Enter the single-use transfer code to retrieve and decrypt your package.'}
@@ -79,7 +79,7 @@ export const EnterCodeStep: React.FC = () => {
           <OtpInput
             value={code}
             onChange={setCode}
-            onComplete={() => handleVerify()}
+            onComplete={handleVerify}
             disabled={isLocked || isVerifying}
             isError={Boolean(verificationError)}
           />
@@ -90,7 +90,7 @@ export const EnterCodeStep: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center justify-center gap-2 text-xs font-medium text-[#FF3B30] bg-[#FF3B30]/10 px-3 py-2 rounded-xl"
+            className="flex items-center justify-center gap-2 text-xs font-medium text-[#C83939] bg-[#C83939]/10 px-3 py-2 rounded-xl"
             role="alert"
             aria-live="polite"
           >
@@ -118,14 +118,14 @@ export const EnterCodeStep: React.FC = () => {
           disabled={!isComplete || isLocked || isVerifying}
           isLoading={isVerifying}
           leftIcon={<KeyRound className="w-4 h-4" />}
-          onClick={handleVerify}
+          onClick={() => handleVerify()}
         >
           Continue
         </Button>
       </div>
 
       {/* Security note */}
-      <div className="text-xs text-[#6E6E73] dark:text-[#98989D] max-w-xs mx-auto">
+      <div className="text-xs text-[#526079] dark:text-[#A4B0C8] max-w-xs mx-auto">
         Single-use redemption • AES-256-GCM decrypted directly on download
       </div>
     </div>

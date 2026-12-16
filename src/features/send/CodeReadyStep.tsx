@@ -36,7 +36,7 @@ export const CodeReadyStep: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState<string>('05:00');
   const inlineCanvasRef = useRef<HTMLCanvasElement>(null);
 
-  const rawCode = shareCode || 'ABCDEFGH';
+  const rawCode = shareCode || '';
   const cleanCode = rawCode.replace(/[^A-Z0-9]/gi, '').toUpperCase();
   const formatted = cleanCode.length > 4 ? `${cleanCode.slice(0, 4)}-${cleanCode.slice(4, 8)}` : cleanCode;
   const codeChars = cleanCode.padEnd(8, ' ').slice(0, 8).split('');
@@ -114,8 +114,8 @@ export const CodeReadyStep: React.FC = () => {
     if (!canShare) return;
     try {
       await navigator.share({
-        title: 'DropCode Secure Transfer',
-        text: `Claim files securely on DropCode using code ${formatted}`,
+        title: 'WindowsDrop Transfer',
+        text: `Claim files securely on WindowsDrop using code ${formatted}`,
         url: shareUrl,
       });
     } catch {
@@ -137,7 +137,7 @@ export const CodeReadyStep: React.FC = () => {
           size={512}
           level="H"
           marginSize={3}
-          fgColor="#1D1D1F"
+          fgColor="#182238"
           bgColor="#FFFFFF"
         />
       </div>
@@ -148,16 +148,16 @@ export const CodeReadyStep: React.FC = () => {
         <div className="text-center space-y-2">
           <div className="inline-flex items-center gap-2 mb-2">
             {isDelivered ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34C759]/15 text-[#34C759] text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16845C]/15 text-[#16845C] text-xs font-semibold">
                 <CheckCircle2 className="w-4 h-4" /> Delivered & Auto-Cleaned
               </span>
             ) : isClaimed ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0071E3]/15 text-[#0071E3] dark:text-[#0A84FF] text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#0071E3] dark:bg-[#0A84FF] animate-ping" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#4858C9]/15 text-[#4858C9] dark:text-[#6375E8] text-xs font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#4858C9] dark:bg-[#6375E8] animate-ping" />
                 Receiver connected (downloading...)
               </span>
             ) : isExpired ? (
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF3B30]/15 text-[#FF3B30] text-xs font-semibold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C83939]/15 text-[#C83939] text-xs font-semibold">
                 <Clock className="w-4 h-4" /> Code Expired
               </span>
             ) : (
@@ -168,14 +168,14 @@ export const CodeReadyStep: React.FC = () => {
             )}
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
             {isDelivered
               ? 'Transfer Delivered!'
               : isExpired
               ? 'Transfer Code Expired'
               : 'Scan QR or Enter Code'}
           </h2>
-          <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#98989D] max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-[#526079] dark:text-[#A4B0C8] max-w-xl mx-auto">
             {isDelivered
               ? 'All files were securely downloaded by the receiver. Staged memory was wiped clean.'
               : isExpired
@@ -186,19 +186,21 @@ export const CodeReadyStep: React.FC = () => {
 
         {/* Content Showcase Grid */}
         {!isDelivered && !isExpired ? (
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white/70 dark:bg-[#1C1C1E]/60 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] rounded-[32px] p-6 sm:p-10 shadow-apple-card">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-white/70 dark:bg-[#151C2D]/60 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] rounded-[32px] p-6 sm:p-10 shadow-apple-card">
             {/* Left: The QR Code Card (open, bright, crisp white tile) */}
             <div className="md:col-span-5 flex flex-col items-center justify-center space-y-4">
-              <div
+              <button
+                type="button"
+                aria-label="Open QR code full screen"
                 className="relative p-4 sm:p-5 rounded-[24px] bg-white shadow-xl border border-black/10 cursor-pointer group transition-transform hover:scale-[1.02]"
                 onClick={() => setShowQrModal(true)}
                 title="Click to view full screen"
               >
                 {/* Viewfinder corner marks */}
-                <div className="absolute -top-1 -left-1 w-5 h-5 border-t-[3px] border-l-[3px] border-[#0071E3] dark:border-[#0A84FF] rounded-tl-[8px]" />
-                <div className="absolute -top-1 -right-1 w-5 h-5 border-t-[3px] border-r-[3px] border-[#0071E3] dark:border-[#0A84FF] rounded-tr-[8px]" />
-                <div className="absolute -bottom-1 -left-1 w-5 h-5 border-b-[3px] border-l-[3px] border-[#0071E3] dark:border-[#0A84FF] rounded-bl-[8px]" />
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 border-b-[3px] border-r-[3px] border-[#0071E3] dark:border-[#0A84FF] rounded-br-[8px]" />
+                <div className="absolute -top-1 -left-1 w-5 h-5 border-t-[3px] border-l-[3px] border-[#4858C9] dark:border-[#6375E8] rounded-tl-[8px]" />
+                <div className="absolute -top-1 -right-1 w-5 h-5 border-t-[3px] border-r-[3px] border-[#4858C9] dark:border-[#6375E8] rounded-tr-[8px]" />
+                <div className="absolute -bottom-1 -left-1 w-5 h-5 border-b-[3px] border-l-[3px] border-[#4858C9] dark:border-[#6375E8] rounded-bl-[8px]" />
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 border-b-[3px] border-r-[3px] border-[#4858C9] dark:border-[#6375E8] rounded-br-[8px]" />
 
                 {/* QR Code SVG */}
                 <div className="relative">
@@ -207,20 +209,20 @@ export const CodeReadyStep: React.FC = () => {
                     size={210}
                     level="H"
                     includeMargin={false}
-                    fgColor="#1D1D1F"
+                    fgColor="#182238"
                     bgColor="#FFFFFF"
                   />
 
                   {/* Brand Monogram in center */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div className="w-11 h-11 rounded-[12px] bg-white shadow-md border-2 border-white flex items-center justify-center">
-                      <div className="w-8 h-8 rounded-[9px] bg-gradient-to-tr from-[#0071E3] to-[#6366F1] flex items-center justify-center text-white shadow-inner">
+                      <div className="w-8 h-8 rounded-[9px] bg-gradient-to-tr from-[#4858C9] to-[#6366F1] flex items-center justify-center text-white shadow-inner">
                         <ArrowDownToLine className="w-4 h-4 stroke-[2.4]" />
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
 
               {/* QR helper & quick actions */}
               <div className="flex items-center gap-2 pt-1">
@@ -245,8 +247,8 @@ export const CodeReadyStep: React.FC = () => {
                 </Button>
               </div>
 
-              <p className="text-xs text-[#6E6E73] dark:text-[#98989D] flex items-center gap-1.5 text-center">
-                <Smartphone className="w-3.5 h-3.5 text-[#0071E3] dark:text-[#0A84FF]" />
+              <p className="text-xs text-[#526079] dark:text-[#A4B0C8] flex items-center gap-1.5 text-center">
+                <Smartphone className="w-3.5 h-3.5 text-[#4858C9] dark:text-[#6375E8]" />
                 Point iPhone or Android camera to claim
               </p>
             </div>
@@ -256,7 +258,7 @@ export const CodeReadyStep: React.FC = () => {
               {/* Transfer Code Title & Expiry */}
               <div className="space-y-1 w-full">
                 <div className="flex items-center justify-between w-full">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#526079] dark:text-[#A4B0C8]">
                     Transfer Code
                   </span>
                   <div className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">
@@ -270,16 +272,18 @@ export const CodeReadyStep: React.FC = () => {
                   {codeChars.map((char, index) => (
                     <React.Fragment key={index}>
                       {index === 4 && (
-                        <span className="text-2xl font-bold text-[#6E6E73] dark:text-[#98989D] px-1 select-none">
+                        <span className="text-2xl font-bold text-[#526079] dark:text-[#A4B0C8] px-1 select-none">
                           -
                         </span>
                       )}
-                      <div
+                      <button
+                        type="button"
+                        aria-label={`Copy code ${formatted}`}
                         onClick={handleCopyCode}
-                        className="w-10 h-14 sm:w-12 sm:h-16 rounded-2xl bg-white dark:bg-[#2C2C2E] border border-black/10 dark:border-white/10 shadow-sm flex items-center justify-center font-mono font-bold text-2xl sm:text-3xl text-[#1D1D1F] dark:text-[#F5F5F7] select-all cursor-pointer transition-all hover:scale-105 hover:border-[#0071E3]"
+                        className="w-[clamp(24px,6.5vw,40px)] h-12 sm:w-12 sm:h-16 rounded-2xl bg-white dark:bg-[#202A40] border border-black/10 dark:border-white/10 shadow-sm flex items-center justify-center font-mono font-bold text-2xl sm:text-3xl text-[#182238] dark:text-[#F1F4FA] select-all cursor-pointer transition-all hover:scale-105 hover:border-[#4858C9]"
                       >
                         {char}
-                      </div>
+                      </button>
                     </React.Fragment>
                   ))}
                 </div>
@@ -292,7 +296,7 @@ export const CodeReadyStep: React.FC = () => {
                     type="button"
                     variant="primary"
                     size="lg"
-                    leftIcon={copied ? <Check className="w-4 h-4 text-[#34C759]" /> : <Copy className="w-4 h-4" />}
+                    leftIcon={copied ? <Check className="w-4 h-4 text-[#16845C]" /> : <Copy className="w-4 h-4" />}
                     onClick={handleCopyCode}
                     className="flex-1 min-w-[140px]"
                   >
@@ -303,7 +307,7 @@ export const CodeReadyStep: React.FC = () => {
                     type="button"
                     variant="secondary"
                     size="lg"
-                    leftIcon={copiedLink ? <Check className="w-4 h-4 text-[#34C759]" /> : <Link2 className="w-4 h-4" />}
+                    leftIcon={copiedLink ? <Check className="w-4 h-4 text-[#16845C]" /> : <Link2 className="w-4 h-4" />}
                     onClick={handleCopyLink}
                     className="flex-1 min-w-[140px]"
                   >
@@ -329,9 +333,9 @@ export const CodeReadyStep: React.FC = () => {
                     type="button"
                     variant="ghost"
                     size="md"
-                    leftIcon={<XCircle className="w-4 h-4 text-[#FF3B30]" />}
+                    leftIcon={<XCircle className="w-4 h-4 text-[#C83939]" />}
                     onClick={cancelSending}
-                    className="hover:text-[#FF3B30]"
+                    className="hover:text-[#C83939]"
                   >
                     Cancel Transfer
                   </Button>
@@ -339,28 +343,28 @@ export const CodeReadyStep: React.FC = () => {
               </div>
 
               {/* Security guarantee line */}
-              <div className="pt-2 text-xs text-[#6E6E73] dark:text-[#98989D] flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#34C759]" />
+              <div className="pt-2 text-xs text-[#526079] dark:text-[#A4B0C8] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#16845C]" />
                 <span>Encrypted transit • Auto-deleted once claimed</span>
               </div>
             </div>
           </div>
         ) : (
           /* When delivered or expired: Clean status card with start over button */
-          <div className="p-8 sm:p-12 text-center rounded-[32px] bg-white/70 dark:bg-[#1C1C1E]/60 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] shadow-apple-card space-y-6 max-w-md mx-auto">
-            <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-[#34C759]/15 text-[#34C759]">
+          <div className="p-8 sm:p-12 text-center rounded-[32px] bg-white/70 dark:bg-[#151C2D]/60 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.1] shadow-apple-card space-y-6 max-w-md mx-auto">
+            <div className="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-[#16845C]/15 text-[#16845C]">
               {isDelivered ? (
                 <CheckCircle2 className="w-8 h-8" />
               ) : (
-                <Clock className="w-8 h-8 text-[#FF3B30]" />
+                <Clock className="w-8 h-8 text-[#C83939]" />
               )}
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <h3 className="text-xl font-semibold text-[#182238] dark:text-[#F1F4FA]">
                 {isDelivered ? 'Transfer Delivered' : 'Code Expired'}
               </h3>
-              <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+              <p className="text-xs text-[#526079] dark:text-[#A4B0C8]">
                 {isDelivered
                   ? 'The receiver has securely downloaded all files. Staged data is wiped.'
                   : 'The 5-minute single-use transfer window has closed.'}

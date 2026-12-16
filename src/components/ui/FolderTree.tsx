@@ -67,61 +67,51 @@ const TreeNodeItem: React.FC<{
     return (
       <div className="rounded-[16px] overflow-hidden">
         {/* Folder header */}
-        <button
-          type="button"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={`Toggle folder ${node.name}`}
+        <div
           className="w-full flex items-center justify-between p-3 rounded-[14px] bg-black/[0.02] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.06] transition-colors text-left"
         >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="text-[#6E6E73] dark:text-[#98989D]">
+          <button type="button" aria-expanded={isOpen} aria-label={`Toggle folder ${node.name}`} onClick={() => setIsOpen(!isOpen)} className="flex items-center gap-2.5 min-w-0 text-left">
+            <span className="text-[#526079] dark:text-[#A4B0C8]">
               {isOpen ? (
                 <ChevronDown className="w-4 h-4" />
               ) : (
                 <ChevronRight className="w-4 h-4" />
               )}
             </span>
-            <div className="w-8 h-8 rounded-[10px] bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-[10px] bg-[#4858C9]/10 dark:bg-[#6375E8]/15 text-[#4858C9] dark:text-[#6375E8] flex items-center justify-center flex-shrink-0">
               {isOpen ? (
                 <FolderOpen className="w-4 h-4" />
               ) : (
                 <Folder className="w-4 h-4" />
               )}
             </div>
-            <span className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+            <span className="text-sm font-semibold text-[#182238] dark:text-[#F1F4FA] truncate">
               {node.name}
             </span>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[#6E6E73] dark:text-[#98989D]">
+            <span className="text-xs px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] text-[#526079] dark:text-[#A4B0C8]">
               {itemCount} {itemCount === 1 ? 'item' : 'items'}
             </span>
-          </div>
+          </button>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+            <span className="text-xs text-[#526079] dark:text-[#A4B0C8]">
               {formatBytes(node.size)}
             </span>
             {onDownloadFolder && (
-              <span
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   onDownloadFolder(node);
                 }}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.stopPropagation();
-                    onDownloadFolder(node);
-                  }
-                }}
                 title={`Save folder ${node.name} to device`}
-                className="p-1 rounded-[6px] hover:bg-black/10 dark:hover:bg-white/10 text-[#0071E3] dark:text-[#0A84FF] transition-colors cursor-pointer"
+                className="p-1 rounded-[6px] hover:bg-black/10 dark:hover:bg-white/10 text-[#4858C9] dark:text-[#6375E8] transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-              </span>
+              </button>
             )}
           </div>
-        </button>
+        </div>
 
         {/* Folder children */}
         <AnimatePresence initial={false}>
@@ -154,16 +144,16 @@ const TreeNodeItem: React.FC<{
   return (
     <div className="group flex items-center justify-between p-2.5 sm:p-3 rounded-[12px] bg-black/[0.015] dark:bg-white/[0.02] hover:bg-black/[0.04] dark:hover:bg-white/[0.05] border border-black/[0.03] dark:border-white/[0.05] transition-colors">
       <div className="flex items-center gap-2.5 min-w-0 flex-1 pr-2">
-        <div className="w-7 h-7 rounded-[8px] bg-black/[0.04] dark:bg-white/[0.08] text-[#1D1D1F] dark:text-[#F5F5F7] flex items-center justify-center flex-shrink-0">
+        <div className="w-7 h-7 rounded-[8px] bg-black/[0.04] dark:bg-white/[0.08] text-[#182238] dark:text-[#F1F4FA] flex items-center justify-center flex-shrink-0">
           {renderFileCategoryIcon(node.name, node.type, 'w-3.5 h-3.5')}
         </div>
-        <span className="text-xs sm:text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+        <span className="text-xs sm:text-sm font-medium text-[#182238] dark:text-[#F1F4FA] truncate">
           {node.name}
         </span>
       </div>
 
       <div className="flex items-center gap-2 flex-shrink-0">
-        <span className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <span className="text-xs text-[#526079] dark:text-[#A4B0C8]">
           {formatBytes(node.size)}
         </span>
 
@@ -173,7 +163,7 @@ const TreeNodeItem: React.FC<{
             onClick={() => onDownloadItem(node.id!, node.name)}
             disabled={isDownloading}
             aria-label={`Download ${node.name}`}
-            className="p-1.5 rounded-[8px] text-[#0071E3] dark:text-[#0A84FF] hover:bg-[#0071E3]/10 dark:hover:bg-[#0A84FF]/15 transition-colors"
+            className="p-1.5 rounded-[8px] text-[#4858C9] dark:text-[#6375E8] hover:bg-[#4858C9]/10 dark:hover:bg-[#6375E8]/15 transition-colors"
           >
             {isDownloading ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -188,7 +178,7 @@ const TreeNodeItem: React.FC<{
             type="button"
             onClick={() => onRemoveItem(node.path)}
             aria-label={`Remove ${node.name}`}
-            className="p-1.5 rounded-[8px] text-[#6E6E73] hover:text-[#FF3B30] hover:bg-[#FF3B30]/10 dark:text-[#98989D] dark:hover:text-[#FF3B30] transition-colors"
+            className="p-1.5 rounded-[8px] text-[#526079] hover:text-[#C83939] hover:bg-[#C83939]/10 dark:text-[#A4B0C8] dark:hover:text-[#C83939] transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>

@@ -204,12 +204,12 @@ export const PreviewStep: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2">
-            <User className="w-4 h-4 text-[#0071E3] dark:text-[#0A84FF]" />
-            <h3 className="text-xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight">
+            <User className="w-4 h-4 text-[#4858C9] dark:text-[#6375E8]" />
+            <h3 className="text-xl font-semibold text-[#182238] dark:text-[#F1F4FA] tracking-tight">
               Package from {verifiedTransfer?.sender.displayName || 'Sender'}
             </h3>
           </div>
-          <p className="text-sm text-[#6E6E73] dark:text-[#98989D] mt-0.5">
+          <p className="text-sm text-[#526079] dark:text-[#A4B0C8] mt-0.5">
             {files.length} {files.length === 1 ? 'file' : 'files'} • {formatBytes(totalSize)}
             {hasFolders && ` • Folder: ${packageName}`}
           </p>
@@ -218,12 +218,12 @@ export const PreviewStep: React.FC = () => {
         {/* Live Window Countdown & Delivered State */}
         <div className="flex items-center gap-3">
           {isDelivered ? (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#34C759]/15 text-[#34C759] text-xs font-semibold">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16845C]/15 text-[#16845C] text-xs font-semibold">
               <CheckCircle2 className="w-4 h-4" />
               Delivered
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium text-[#526079] dark:text-[#A4B0C8]">
               <Clock className="w-3.5 h-3.5" />
               Download window: {timeLeft}
             </span>
@@ -236,8 +236,8 @@ export const PreviewStep: React.FC = () => {
                 onClick={() => setViewMode('tree')}
                 className={`p-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                   viewMode === 'tree'
-                    ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                    : 'text-[#526079] dark:text-[#A4B0C8]'
                 }`}
                 aria-label="Folder tree view"
               >
@@ -248,8 +248,8 @@ export const PreviewStep: React.FC = () => {
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-[8px] text-xs font-medium transition-colors ${
                   viewMode === 'list'
-                    ? 'bg-white dark:bg-[#2C2C2E] shadow-sm text-[#1D1D1F] dark:text-[#F5F5F7]'
-                    : 'text-[#6E6E73] dark:text-[#98989D]'
+                    ? 'bg-white dark:bg-[#202A40] shadow-sm text-[#182238] dark:text-[#F1F4FA]'
+                    : 'text-[#526079] dark:text-[#A4B0C8]'
                 }`}
                 aria-label="Flat list view"
               >
@@ -262,7 +262,7 @@ export const PreviewStep: React.FC = () => {
 
       {/* Delivered Success Banner */}
       {isDelivered && (
-        <div className="p-4 rounded-2xl bg-[#34C759]/10 border border-[#34C759]/20 flex items-center gap-3 text-[#34C759]">
+        <div className="p-4 rounded-2xl bg-[#16845C]/10 border border-[#16845C]/20 flex items-center gap-3 text-[#16845C]">
           <CheckCircle2 className="w-6 h-6 flex-shrink-0" />
           <div className="text-xs">
             <p className="font-semibold text-sm">Transfer successfully delivered!</p>
@@ -273,8 +273,8 @@ export const PreviewStep: React.FC = () => {
 
       {/* Real-time saving folder / multi-download progress banner */}
       {folderSaveProgress && (
-        <div className="p-4 rounded-2xl bg-[#0071E3]/10 dark:bg-[#0A84FF]/10 border border-[#0071E3]/20 dark:border-[#0A84FF]/20 space-y-2">
-          <div className="flex items-center justify-between text-xs text-[#0071E3] dark:text-[#0A84FF] font-medium">
+        <div className="p-4 rounded-2xl bg-[#4858C9]/10 dark:bg-[#6375E8]/10 border border-[#4858C9]/20 dark:border-[#6375E8]/20 space-y-2">
+          <div className="flex items-center justify-between text-xs text-[#4858C9] dark:text-[#6375E8] font-medium">
             <span className="flex items-center gap-2">
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
               Writing files ({folderSaveProgress.current} of {folderSaveProgress.total})
@@ -283,12 +283,12 @@ export const PreviewStep: React.FC = () => {
               {Math.round((folderSaveProgress.current / folderSaveProgress.total) * 100)}%
             </span>
           </div>
-          <p className="text-xs text-[#6E6E73] dark:text-[#98989D] truncate">
+          <p className="text-xs text-[#526079] dark:text-[#A4B0C8] truncate">
             Saving: {folderSaveProgress.name}
           </p>
           <div className="w-full h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
             <div
-              className="h-full bg-[#0071E3] dark:bg-[#0A84FF] transition-all duration-200 rounded-full"
+              className="h-full bg-[#4858C9] dark:bg-[#6375E8] transition-all duration-200 rounded-full"
               style={{ width: `${Math.round((folderSaveProgress.current / folderSaveProgress.total) * 100)}%` }}
             />
           </div>
@@ -298,13 +298,13 @@ export const PreviewStep: React.FC = () => {
       {/* Progress Bar for server downloads */}
       {!isDelivered && files.length > 1 && !folderSaveProgress && (
         <div className="space-y-1.5">
-          <div className="flex justify-between text-xs text-[#6E6E73] dark:text-[#98989D]">
+          <div className="flex justify-between text-xs text-[#526079] dark:text-[#A4B0C8]">
             <span>Download Progress ({downloadedCount} of {files.length} items)</span>
             <span>{progressPercent}%</span>
           </div>
           <div className="w-full h-1.5 rounded-full bg-black/5 dark:bg-white/10 overflow-hidden">
             <div
-              className="h-full bg-[#0071E3] dark:bg-[#0A84FF] transition-all duration-300 rounded-full"
+              className="h-full bg-[#4858C9] dark:bg-[#6375E8] transition-all duration-300 rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -343,17 +343,17 @@ export const PreviewStep: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className="flex items-center justify-between p-3 rounded-2xl bg-white/70 dark:bg-[#1C1C1E]/70 border border-black/5 dark:border-white/10 shadow-sm"
+                className="flex items-center justify-between p-3 rounded-2xl bg-white/70 dark:bg-[#151C2D]/70 border border-black/5 dark:border-white/10 shadow-sm"
               >
                 <div className="flex items-center gap-3 min-w-0 pr-3">
-                  <div className="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center flex-shrink-0 text-[#0071E3] dark:text-[#0A84FF]">
+                  <div className="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 flex items-center justify-center flex-shrink-0 text-[#4858C9] dark:text-[#6375E8]">
                     <ItemIcon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7] truncate">
+                    <p className="text-sm font-medium text-[#182238] dark:text-[#F1F4FA] truncate">
                       {item.name}
                     </p>
-                    <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+                    <p className="text-xs text-[#526079] dark:text-[#A4B0C8]">
                       {item.path} • {formatBytes(item.size)}
                     </p>
                   </div>
@@ -361,7 +361,7 @@ export const PreviewStep: React.FC = () => {
 
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {isDownloaded ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#34C759] px-2 py-1 rounded-full bg-[#34C759]/10">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#16845C] px-2 py-1 rounded-full bg-[#16845C]/10">
                       <Check className="w-3.5 h-3.5" />
                       Downloaded
                     </span>
@@ -390,9 +390,9 @@ export const PreviewStep: React.FC = () => {
           type="button"
           variant="ghost"
           size="sm"
-          leftIcon={<XCircle className="w-4 h-4 text-[#FF3B30]" />}
+          leftIcon={<XCircle className="w-4 h-4 text-[#C83939]" />}
           onClick={cancelReceiving}
-          className="hover:text-[#FF3B30] w-full sm:w-auto"
+          className="hover:text-[#C83939] w-full sm:w-auto"
         >
           Abandon Transfer
         </Button>
@@ -403,9 +403,9 @@ export const PreviewStep: React.FC = () => {
             variant="primary"
             size="lg"
             disabled={Boolean(downloadingId)}
-            leftIcon={downloadingId ? <Loader2 className="w-4 h-4 animate-spin" /> : <SingleFileIcon className="w-4 h-4" />}
+            leftIcon={downloadingId ? <Loader2 className="w-4 h-4 animate-spin" /> : React.createElement(SingleFileIcon, { className: "w-4 h-4" })}
             onClick={() => handleDownloadSingle(singleFile.id, singleFile.name)}
-            className="w-full sm:w-auto font-semibold shadow-md shadow-[#0071E3]/20"
+            className="w-full sm:w-auto font-semibold shadow-md shadow-[#4858C9]/20"
           >
             {downloadingId ? 'Downloading...' : `Download ${singleFile.name}`}
           </Button>
@@ -428,7 +428,7 @@ export const PreviewStep: React.FC = () => {
               disabled={isSavingFolder}
               leftIcon={isSavingFolder ? <Loader2 className="w-4 h-4 animate-spin" /> : <FolderDown className="w-4 h-4" />}
               onClick={() => handleSaveToFolder()}
-              className="w-full sm:w-auto font-semibold shadow-md shadow-[#0071E3]/20"
+              className="w-full sm:w-auto font-semibold shadow-md shadow-[#4858C9]/20"
             >
               {isSavingFolder ? 'Saving Folder...' : 'Save Folder to Device'}
             </Button>
@@ -465,7 +465,7 @@ export const PreviewStep: React.FC = () => {
               disabled={isSavingFolder}
               leftIcon={isSavingFolder ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               onClick={handleDownloadAllFiles}
-              className="w-full sm:w-auto font-semibold shadow-md shadow-[#0071E3]/20"
+              className="w-full sm:w-auto font-semibold shadow-md shadow-[#4858C9]/20"
             >
               {isSavingFolder ? 'Downloading Files...' : 'Download All Files'}
             </Button>

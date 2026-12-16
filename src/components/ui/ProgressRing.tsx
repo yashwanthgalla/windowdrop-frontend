@@ -48,7 +48,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
             cx={size / 2}
             cy={size / 2}
             r={radius}
-            stroke="#0071E3"
+            stroke="#4858C9"
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
@@ -56,17 +56,17 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
             transition={{ duration: 0.3, ease: 'easeOut' }}
             strokeLinecap="round"
             fill="transparent"
-            className="dark:stroke-[#0A84FF]"
+            className="dark:stroke-[#6375E8]"
           />
         </svg>
 
         {/* Center content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-3xl font-bold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <span className="text-3xl font-bold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
             {clampedPercent}%
           </span>
           {speed && (
-            <span className="text-xs font-medium text-[#6E6E73] dark:text-[#98989D] mt-0.5">
+            <span className="text-xs font-medium text-[#526079] dark:text-[#A4B0C8] mt-0.5">
               {speed}
             </span>
           )}
@@ -74,7 +74,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({
       </div>
 
       {bytesFormatted && (
-        <p className="text-sm text-[#6E6E73] dark:text-[#98989D] mt-3 font-medium">
+        <p className="text-sm text-[#526079] dark:text-[#A4B0C8] mt-3 font-medium">
           {bytesFormatted}
         </p>
       )}

@@ -15,18 +15,7 @@ interface FaqItem {
   answer: string;
 }
 
-export const FaqPage: React.FC = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [openIds, setOpenIds] = useState<string[]>(['what-is-windowsdrop', 'code-lifetime']);
-
-  const toggleItem = (id: string) => {
-    setOpenIds((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
-  const faqs: FaqItem[] = [
+const faqs: FaqItem[] = [
     {
       id: 'what-is-windowsdrop',
       category: 'general',
@@ -39,12 +28,12 @@ export const FaqPage: React.FC = () => {
       category: 'limits',
       question: 'What are the transfer size limits?',
       answer:
-        'You can send single files, multiple files, or entire directory trees up to 500 MB per transfer for free. There is no file count limit within the 500 MB budget.',
+        'You can send single files, multiple files, or entire directory trees in a transfer. The current size limit is shown in the transfer workspace when available.',
     },
     {
       id: 'code-lifetime',
       category: 'general',
-      question: 'How long does the 8-digit transfer code remain valid?',
+      question: 'How long does the 8-character transfer code remain valid?',
       answer:
         'Transfer codes expire in 5 minutes if unclaimed. Once a receiver verifies the code and begins claiming, a 15-minute download window is granted to stream and retrieve the files before the staging session is closed and purged.',
     },
@@ -58,7 +47,7 @@ export const FaqPage: React.FC = () => {
     {
       id: 'brute-force',
       category: 'security',
-      question: 'Can someone randomly guess my 8-digit transfer code?',
+      question: 'Can someone randomly guess my 8-character transfer code?',
       answer:
         'No. Codes are composed of 8 cryptographically random alphanumeric characters from a high-entropy keyspace (over 2.8 trillion combinations). WindowsDrop enforces strict rate limiting: if a visitor fails 5 verification attempts, that transfer session is automatically locked and access is denied.',
     },
@@ -106,6 +95,19 @@ export const FaqPage: React.FC = () => {
     },
   ];
 
+
+export const FaqPage: React.FC = () => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [openIds, setOpenIds] = useState<string[]>(['what-is-windowsdrop', 'code-lifetime']);
+
+  const toggleItem = (id: string) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+
   const filteredFaqs = useMemo(() => {
     return faqs.filter((faq) => {
       const matchesCategory =
@@ -116,32 +118,32 @@ export const FaqPage: React.FC = () => {
         faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesQuery;
     });
-  }, [faqs, activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery]);
 
   return (
     <div className="w-full max-w-4xl mx-auto py-8 sm:py-12 space-y-12">
       {/* Header */}
       <section className="text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] text-xs font-semibold">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#4858C9]/10 dark:bg-[#6375E8]/15 text-[#4858C9] dark:text-[#6375E8] text-xs font-semibold">
           <HelpCircle className="w-3.5 h-3.5" />
           <span>Knowledge Base</span>
         </div>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#1D1D1F] dark:text-[#F5F5F7]">
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#182238] dark:text-[#F1F4FA]">
           Frequently Asked Questions
         </h1>
-        <p className="text-base sm:text-lg text-[#6E6E73] dark:text-[#98989D] max-w-xl mx-auto leading-relaxed">
-          Everything you need to know about DropCode transfers, cryptographic codes, security, and storage lifecycles.
+        <p className="text-base sm:text-lg text-[#526079] dark:text-[#A4B0C8] max-w-xl mx-auto leading-relaxed">
+          Everything you need to know about WindowsDrop transfers, cryptographic codes, security, and storage lifecycles.
         </p>
 
         {/* Search input */}
         <div className="max-w-md mx-auto relative pt-2">
-          <Search className="w-4 h-4 text-[#6E6E73] dark:text-[#98989D] absolute left-3.5 top-5" />
+          <Search className="w-4 h-4 text-[#526079] dark:text-[#A4B0C8] absolute left-3.5 top-5" />
           <input
             type="text"
             placeholder="Search questions (e.g., limits, encryption, folders)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/80 dark:bg-[#1C1C1E]/80 border border-black/[0.08] dark:border-white/[0.1] text-sm text-[#1D1D1F] dark:text-[#F5F5F7] placeholder-[#6E6E73] dark:placeholder-[#98989D] focus:outline-none focus:ring-2 focus:ring-[#0071E3] shadow-apple-subtle transition-all"
+            className="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/80 dark:bg-[#151C2D]/80 border border-black/[0.08] dark:border-white/[0.1] text-sm text-[#182238] dark:text-[#F1F4FA] placeholder-[#526079] dark:placeholder-[#A4B0C8] focus:outline-none focus:ring-2 focus:ring-[#4858C9] shadow-apple-subtle transition-all"
           />
         </div>
 
@@ -159,8 +161,8 @@ export const FaqPage: React.FC = () => {
               onClick={() => setActiveCategory(cat.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                 activeCategory === cat.id
-                  ? 'bg-[#0071E3] text-white shadow-sm'
-                  : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#6E6E73] dark:text-[#98989D] hover:bg-black/[0.08] dark:hover:bg-white/[0.1]'
+                  ? 'bg-[#4858C9] text-white shadow-sm'
+                  : 'bg-black/[0.04] dark:bg-white/[0.06] text-[#526079] dark:text-[#A4B0C8] hover:bg-black/[0.08] dark:hover:bg-white/[0.1]'
               }`}
             >
               {cat.label}
@@ -172,8 +174,8 @@ export const FaqPage: React.FC = () => {
       {/* Accordion FAQ list */}
       <section className="space-y-3">
         {filteredFaqs.length === 0 ? (
-          <div className="text-center py-12 p-8 rounded-2xl bg-white/50 dark:bg-[#1C1C1E]/50 border border-black/[0.06] dark:border-white/[0.08]">
-            <p className="text-sm text-[#6E6E73] dark:text-[#98989D]">
+          <div className="text-center py-12 p-8 rounded-2xl bg-white/50 dark:bg-[#151C2D]/50 border border-black/[0.06] dark:border-white/[0.08]">
+            <p className="text-sm text-[#526079] dark:text-[#A4B0C8]">
               No questions matched your search query "{searchQuery}".
             </p>
             <button
@@ -181,7 +183,7 @@ export const FaqPage: React.FC = () => {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-3 text-xs font-semibold text-[#0071E3] dark:text-[#0A84FF] hover:underline"
+              className="mt-3 text-xs font-semibold text-[#4858C9] dark:text-[#6375E8] hover:underline"
             >
               Reset filters
             </button>
@@ -192,24 +194,24 @@ export const FaqPage: React.FC = () => {
             return (
               <div
                 key={faq.id}
-                className="rounded-2xl bg-white/70 dark:bg-[#1C1C1E]/70 border border-black/[0.06] dark:border-white/[0.08] shadow-apple-subtle backdrop-blur-md overflow-hidden transition-colors"
+                className="rounded-2xl bg-white/70 dark:bg-[#151C2D]/70 border border-black/[0.06] dark:border-white/[0.08] shadow-apple-subtle backdrop-blur-md overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   onClick={() => toggleItem(faq.id)}
                   className="w-full px-6 py-4.5 text-left flex items-center justify-between gap-4 focus:outline-none"
                 >
-                  <span className="font-semibold text-sm sm:text-base text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight">
+                  <span className="font-semibold text-sm sm:text-base text-[#182238] dark:text-[#F1F4FA] tracking-tight">
                     {faq.question}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#6E6E73] dark:text-[#98989D] shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#0071E3] dark:text-[#0A84FF]' : ''
+                    className={`w-4 h-4 text-[#526079] dark:text-[#A4B0C8] shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-[#4858C9] dark:text-[#6375E8]' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-[#6E6E73] dark:text-[#98989D] leading-relaxed border-t border-black/[0.03] dark:border-white/[0.04]">
+                  <div className="px-6 pb-5 pt-1 text-sm text-[#526079] dark:text-[#A4B0C8] leading-relaxed border-t border-black/[0.03] dark:border-white/[0.04]">
                     {faq.answer}
                   </div>
                 )}
@@ -222,10 +224,10 @@ export const FaqPage: React.FC = () => {
       {/* Still need help CTA */}
       <section className="p-8 rounded-[24px] bg-gradient-to-r from-blue-500/10 via-indigo-500/5 to-transparent border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center sm:text-left">
-          <h3 className="text-lg font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+          <h3 className="text-lg font-semibold text-[#182238] dark:text-[#F1F4FA]">
             Still have questions or need assistance?
           </h3>
-          <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">
+          <p className="text-xs text-[#526079] dark:text-[#A4B0C8]">
             Our support desk is available to assist with transfer diagnostics or bug reports.
           </p>
         </div>

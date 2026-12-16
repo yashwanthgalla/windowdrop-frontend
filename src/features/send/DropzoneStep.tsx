@@ -74,9 +74,7 @@ export const DropzoneStep: React.FC = () => {
       <input
         ref={folderInputRef}
         type="file"
-        // @ts-expect-error webkitdirectory is standard in browsers
         webkitdirectory=""
-        directory=""
         multiple
         className="hidden"
         onChange={handleFolderSelect}
@@ -90,21 +88,16 @@ export const DropzoneStep: React.FC = () => {
         <motion.div
           animate={{
             scale: isDragActive ? 1.015 : 1,
-            borderColor: isDragActive ? '#0071E3' : 'rgba(0, 0, 0, 0.12)',
+            borderColor: isDragActive ? '#6375E8' : undefined,
           }}
           transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-          className={`relative flex flex-col items-center justify-center p-8 sm:p-14 rounded-[24px] border-2 border-dashed transition-all duration-200 cursor-pointer text-center select-none ${
-            isDragActive
-              ? 'bg-[#0071E3]/5 dark:bg-[#0A84FF]/10 dark:border-[#0A84FF] shadow-lg shadow-[#0071E3]/10'
-              : 'bg-white/50 dark:bg-[#1C1C1E]/50 border-black/[0.12] dark:border-white/[0.16] hover:border-black/[0.25] dark:hover:border-white/[0.3] hover:bg-white/80 dark:hover:bg-[#1C1C1E]/80'
-          }`}
-          onClick={() => fileInputRef.current?.click()}
+          className={`drop-target relative flex flex-col items-center justify-center p-6 sm:p-10 text-center select-none ${isDragActive ? 'is-dragging' : ''}` }
         >
           {/* Icon with animated pulse on drag */}
           <motion.div
             animate={isDragActive ? { y: -6, scale: 1.1 } : { y: 0, scale: 1 }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-[20px] bg-[#0071E3]/10 dark:bg-[#0A84FF]/15 text-[#0071E3] dark:text-[#0A84FF] flex items-center justify-center mb-5 shadow-sm"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-[20px] bg-[#4858C9]/10 dark:bg-[#6375E8]/15 text-[#4858C9] dark:text-[#6375E8] flex items-center justify-center mb-5 shadow-sm"
           >
             {isDragActive ? (
               <ArrowUpCircle className="w-8 h-8 sm:w-10 sm:h-10 animate-bounce" />
@@ -114,10 +107,10 @@ export const DropzoneStep: React.FC = () => {
           </motion.div>
 
           {/* Headline */}
-          <h3 className="text-xl sm:text-2xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-semibold text-[#182238] dark:text-[#F1F4FA] tracking-tight">
             {isDragActive ? 'Drop them right here' : 'Drag files or folders here'}
           </h3>
-          <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#98989D] mt-1.5 max-w-sm">
+          <p className="text-sm sm:text-base text-[#526079] dark:text-[#A4B0C8] mt-1.5 max-w-sm">
             Drag files or complete folders directly to generate a secure transfer code.
           </p>
 
@@ -151,10 +144,10 @@ export const DropzoneStep: React.FC = () => {
           </div>
 
           {/* Safe notice */}
-          <div className="mt-6 flex items-center gap-2 text-xs text-[#6E6E73] dark:text-[#98989D]">
-            <span>5-minute auto-expiring code</span>
+          <div className="mt-6 flex flex-wrap justify-center items-center gap-2 text-xs text-[#526079] dark:text-[#A4B0C8]">
+            <span>Expiring code</span>
             <span>•</span>
-            <span>Zero raw file cloud persistence</span>
+            <span>Folder support</span>
           </div>
         </motion.div>
       </div>
